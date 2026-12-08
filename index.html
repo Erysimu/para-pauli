@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una carta para ti</title>
+<meta name="claude:search" content="Invitación romántica a una cita, presentada por un gato con lentes que habla en globos de diálogo como en un videojuego. El gato entrega un sobre lacrado que se abre y deja salir una carta, y luego acompaña la lectura con comentarios y reacciones con memes. Incluye cuenta regresiva y botones para aceptar la cita con una fiesta de baile. Liviana para cualquier celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: íntima y sincera, con el humor de los dos.
+   IDEA: un gato con lentes (él) que entrega la carta en persona, como diálogo de videojuego.
+   PICTURE: el gato grande con su globo de texto, luego el sobre lacrado y la carta crema.
+   COLOUR and TYPE: vino #24070c, lacre #8c1428, papel #f8eee3, ámbar; Dancing Script + Lora.
+   LAYOUT: una columna centrada; intro con diálogo, sobre, carta, y el gato acompañando abajo. */
+:root{color-scheme:dark;--bg:#24070c;--wine:#8c1428;--paper:#f8eee3;--ink:#4a0d18;--mute:#86505a;--glow:#ffb35c}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;min-height:100svh;color:var(--ink);font:17px/1.65 Lora,Georgia,serif;overflow-x:clip;background:radial-gradient(ellipse 80% 50% at 50% 100%,rgba(255,150,60,.18),transparent 70%),radial-gradient(ellipse at 50% 30%,#4a0d17 0%,var(--bg) 70%) fixed;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts i{position:absolute;bottom:-40px;width:18px;height:18px;opacity:0;animation:rise linear infinite}
+.hearts i::before{content:"";position:absolute;inset:0;background:#ff6f8e;clip-path:path("M9 17C3 12 0 9 0 5.5A4.5 4.5 0 0 1 9 3a4.5 4.5 0 0 1 9 2.5C18 9 15 12 9 17z")}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.5}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+.intro{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;cursor:pointer;user-select:none;transition:opacity .6s ease}
+.intro.gone{opacity:0;pointer-events:none;position:fixed;inset:0}
+.cat{width:min(46vw,190px);aspect-ratio:220/294;border-radius:26px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 3px rgba(255,179,92,.35);animation:bob 2.4s ease-in-out infinite;transition:width .6s ease,transform .3s ease}
+.cat img{width:100%;height:100%;object-fit:cover;display:block}
+.cat.talk{animation:bob 2.4s ease-in-out infinite,talk .18s ease-in-out infinite alternate}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes talk{to{scale:1.03 .98}}
+.intro.small .cat{width:min(26vw,110px)}
+.bubble{position:relative;margin-top:22px;width:min(90vw,420px);min-height:96px;padding:16px 18px 30px;border-radius:18px;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.5;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.bubble::before{content:"";position:absolute;top:-12px;left:50%;width:24px;height:24px;background:var(--paper);transform:translateX(-50%) rotate(45deg);border-radius:4px}
+.bubble .who{display:block;font:700 22px/1 "Dancing Script",cursive;color:var(--wine);margin-bottom:6px}
+.bubble .next{position:absolute;right:16px;bottom:8px;font-size:13px;color:var(--mute);animation:blink 1s steps(2) infinite}
+.bubble .next.off{visibility:hidden}
+@keyframes blink{50%{opacity:0}}
+.env{position:relative;width:min(80vw,320px);aspect-ratio:3/2;margin:150px auto 0;cursor:pointer;border:0;padding:0;background:none;display:none}
+.intro.ready .env{display:block;animation:slide .6s cubic-bezier(.3,.8,.3,1) both}
+@keyframes slide{from{opacity:0;transform:translateY(40px) scale(.9)}}
+.env:focus-visible{outline:2px solid var(--glow);outline-offset:8px;border-radius:8px}
+.env .back{position:absolute;inset:0;z-index:0;border-radius:8px;background:#6e0f1e;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.env .letter{position:absolute;z-index:1;left:7%;right:7%;top:8%;bottom:8%;background:var(--paper);border-radius:4px;box-shadow:0 -4px 14px rgba(0,0,0,.25);transition:transform .8s cubic-bezier(.3,.8,.3,1) .55s;display:grid;place-items:center;font:700 22px "Dancing Script",cursive;color:var(--wine)}
+.env .front{position:absolute;z-index:2;inset:0;border-radius:8px;background:linear-gradient(160deg,#a3172f,#7a1020);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,#b81f39,#8c1428);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s ease-in-out,filter .5s,z-index 0s .25s;z-index:3}
+.env .seal{position:absolute;left:50%;top:60%;width:60px;height:60px;transform:translate(-50%,-50%);border-radius:50%;z-index:4;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e0566c,#8c1428 60%,#5e0b19);box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 -3px 6px rgba(0,0,0,.25);transition:opacity .3s ease;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:translate(-50%,-50%) scale(1.1)}}
+.env .seal svg{width:26px;fill:#f6c7ce}
+.env.open .seal{opacity:0}
+.env.open .flap{transform:scaleY(-1);filter:brightness(.75);z-index:0}
+.env.open .letter{transform:translateY(-58%)}
+.env.fly{transition:transform .6s ease,opacity .6s ease;transform:scale(1.15) translateY(-20px);opacity:0}
+.intro.ready .bubble{margin-top:16px}
+.intro.ready{justify-content:flex-start;padding-top:max(24px,6svh)}
+</style>
+<div class="hearts" id="hearts"></div>
+
+<section class="intro" id="intro" aria-live="polite">
+  <div class="cat" id="cat"><img src="memes/gato-lentes.jpg" alt="Gato con lentes"></div>
+  <div class="bubble" id="bubble"><span class="who">Mori</span><span id="line"></span><span class="next" id="next">Toca para seguir ▸</span></div>
+  <button class="env" id="env" aria-label="Abrir la carta">
+    <span class="back"></span>
+    <span class="letter">Para ti</span>
+    <span class="front"></span>
+    <span class="flap"></span>
+    <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></span>
+  </button>
+</section>
+
+<style>
+.page{position:relative;z-index:1;display:none;padding:clamp(24px,6vw,64px) 14px 130px}
+.page.show{display:block;animation:in .9s ease both}
+@keyframes in{from{opacity:0;transform:translateY(30px)}}
+.paper{max-width:560px;margin:0 auto;padding:clamp(30px,7vw,56px) clamp(22px,6vw,52px) 40px;border-radius:6px;
+  background:radial-gradient(circle at 15% 5%,#fffaf3 0,transparent 50%),radial-gradient(circle at 95% 100%,#eed6c2 0,transparent 55%),var(--paper);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 8px var(--paper),inset 0 0 0 9px rgba(140,20,40,.25)}
+.date{text-align:right;font-style:italic;color:var(--mute);font-size:15px;margin:0 0 18px}
+.hi{font:700 clamp(40px,11vw,54px)/1 "Dancing Script",cursive;color:var(--wine);margin:0 0 18px}
+.paper p{margin:0 0 16px;max-width:62ch}
+.paper p.lead::first-letter{font:700 52px/.8 "Dancing Script",cursive;float:left;margin:6px 8px 0 0;color:var(--wine)}
+.orn{display:block;width:170px;height:16px;margin:26px auto;stroke:#b4485a;fill:none;stroke-width:1.2}
+h2{font:700 32px/1.1 "Dancing Script",cursive;color:var(--wine);text-align:center;margin:0 0 16px}
+.plan{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:12px}
+.plan li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(140,20,40,.06);border:1px solid rgba(140,20,40,.12);font-size:16px;line-height:1.45;color:#5a2630}
+.plan svg{width:30px;height:30px;justify-self:center;fill:none;stroke:#a3172f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.plan b{display:block;color:var(--ink);font-weight:600}
+.when{text-align:center;margin:22px 0 4px;font:700 34px/1.1 "Dancing Script",cursive;color:var(--wine)}
+.count{text-align:center;color:var(--mute);font-style:italic;margin:0}
+.count b{font:700 30px "Dancing Script",cursive;color:var(--wine);font-style:normal}
+.q{text-align:center;font:700 32px "Dancing Script",cursive;color:var(--wine);margin:6px 0 14px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:56px}
+button.b{font:600 16px Lora,serif;min-height:48px;padding:0 28px;border-radius:999px;cursor:pointer;transition:transform .25s ease}
+button.b:focus-visible{outline:2px solid #a3172f;outline-offset:3px}
+.yes{border:0;color:#fff;background:linear-gradient(180deg,#d63a56,#8c1428);box-shadow:0 6px 18px rgba(140,20,40,.35)}
+.no{background:transparent;color:var(--wine);border:1.5px solid rgba(140,20,40,.4)}
+.done{display:none;text-align:center;font:700 32px/1.2 "Dancing Script",cursive;color:var(--wine);margin:0}
+.ok .btns,.ok .q{display:none}.ok .done{display:block;animation:in .7s ease both}
+.sign{text-align:right;margin:30px 0 0;font-style:italic;color:var(--mute)}
+.sign span{display:block;font:700 34px "Dancing Script",cursive;color:var(--wine);font-style:normal}
+.ps{margin:26px 0 0!important;font-size:15px;color:var(--mute);font-style:italic}
+</style>
+<main class="page" id="page">
+  <article class="paper" id="paper">
+    <p class="date">Santiago, diciembre</p>
+    <p class="hi">Pauli:</p>
+    <p class="lead">Hay cosas que no te digo tan seguido como debería. Entre la rutina y los días que se pasan volando, a veces se me olvida detenerme y decirte lo afortunado que me siento de tenerte a mi lado.</p>
+    <p>Sé que a veces puede parecer que no tomo la iniciativa, pero quiero que sepas que no es así. Siempre estoy pensando en ti: en el trabajo, en el camino, en cualquier momento del día. Esta cita es mi forma de demostrártelo.</p>
+    <p>Tú eres mi lugar seguro. Contigo puedo ser yo mismo, descansar y sentirme en casa. Tu risa, tu forma de mirarme, la calma que me das… todo eso lo valoro más de lo que alcanzo a decir.</p>
+    <p>Por eso quiero regalarte algo hecho con mis propias manos: un momento solo para nosotros dos.</p>
+    <svg class="orn" viewBox="0 0 170 16"><path d="M2 8h63M105 8h63"/><path d="M85 14s-10-5-10-9a3.5 3.5 0 0 1 10-1.2A3.5 3.5 0 0 1 95 5c0 4-10 9-10 9z"/></svg>
+    <h2>Lo que te espera</h2>
+    <ul class="plan">
+      <li><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5 9a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z"/><path d="M7 9V6h10v3"/></svg><span><b>Lasaña casera</b>Cocinada por mí, capa por capa, con todo el cariño del mundo.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M8.5 21h7"/></svg><span><b>Vino para brindar</b>Para acompañar la lasaña.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M10 10h4v11h-4z"/><path d="M12 3c1.6 2 1.6 3.6 0 5c-1.6-1.4-1.6-3 0-5z"/></svg><span><b>Velas encendidas</b>Luz bajita y una mesa puesta solo para ti.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span><b>Mimos y regaloneo</b>Abrazos, besos y cariño hasta que se nos olvide la hora.</span></li>
+    </ul>
+    <p class="when">Miércoles 16 de diciembre</p>
+    <p class="count" id="count"></p>
+    <svg class="orn" viewBox="0 0 170 16"><path d="M2 8h63M105 8h63"/><path d="M85 14s-10-5-10-9a3.5 3.5 0 0 1 10-1.2A3.5 3.5 0 0 1 95 5c0 4-10 9-10 9z"/></svg>
+    <p class="q" data-say="Piensalo bien 👀">¿Aceptas ser mi cita?</p>
+    <div class="btns">
+      <button class="b yes" id="yes">Sí, acepto</button>
+      <button class="b no" id="no">No</button>
+    </div>
+    <p class="done">Sabia que dirias que siii<br>Te espero con todo listo</p>
+    <p class="sign">Con todo mi amor,<span>Tu Mori</span></p>
+    <p class="ps">P.D.: Tú solo preocúpate de llegar. Del resto me encargo yo.</p>
+  </article>
+</main>
+
+<style>
+.buddy{position:fixed;z-index:5;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:none;align-items:flex-end;gap:10px;pointer-events:none}
+.buddy.show{display:flex;animation:slide .5s ease both}
+.buddy .face{pointer-events:auto;cursor:pointer;width:78px;height:78px;border-radius:22px;overflow:hidden;border:0;padding:0;box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 3px rgba(255,179,92,.45);animation:bob 2.4s ease-in-out infinite;background:#fff}
+.buddy .face img{width:100%;height:100%;object-fit:cover;display:block}
+.buddy .face:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.buddy .say{max-width:min(60vw,240px);padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.4;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) scale(.95);transition:opacity .25s,transform .25s;margin-bottom:12px}
+.buddy .say.on{opacity:1;transform:none}
+.party{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:rgba(20,4,8,.82);cursor:pointer}
+.party.on{display:flex;animation:in .4s ease both}
+.party h3{margin:0;font:700 clamp(40px,12vw,64px)/1 "Dancing Script",cursive;color:#ffd9b0;text-align:center;text-shadow:0 0 24px rgba(255,140,90,.5)}
+.dancers{display:flex;gap:12px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.dancers img{width:min(28vw,150px);aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.5);animation:jump .5s ease-in-out infinite alternate}
+.dancers img:nth-child(2){animation-delay:.25s;width:min(32vw,170px)}
+@keyframes jump{to{transform:translateY(-14px) rotate(3deg)}}
+.party small{color:rgba(251,238,230,.6);font-size:13px}
+</style>
+<div class="buddy" id="buddy">
+  <div class="say" id="say"></div>
+  <button class="face" id="face" aria-label="Tocar al gato"><img id="faceImg" src="memes/gato-lentes.jpg" alt="Gato con lentes"></button>
+</div>
+<div class="party" id="party" role="dialog" aria-label="Celebración">
+  <h3>MEE AMAAASS</h3>
+  <div class="dancers">
+    <img src="memes/oso1.webp" alt="Oso bailando">
+    <img src="memes/gato-baile.webp" alt="Gato bailando">
+    <img src="memes/amarillo.webp" alt="Personaje amarillo bailando">
+  </div>
+  <small>Toca para volver a la carta</small>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const hearts=$('hearts');
+const addHearts=(n,fast)=>{for(let i=0;i<n;i++){const h=document.createElement('i');const s=.5+Math.random()*1.1;
+  h.style.cssText=`left:${Math.random()*100}%;transform:scale(${s});animation-duration:${fast?3+Math.random()*3:9+Math.random()*9}s;animation-delay:${fast?Math.random():Math.random()*-18}s;`;
+  if(fast){h.style.animationIterationCount=1;h.style.zIndex=9;setTimeout(()=>h.remove(),7000)}hearts.appendChild(h)}};
+addHearts(14);
+
+// intro: el gato habla
+const lines=['Holaaa Pauli','Soy yo, tu Mori. Bueno… versión gato.','Vine porque tengo algo muy importante que proponerte.','Lo hice con muuucho cariño asi que leelo con calma ya?','Toma, abrelo tuuu'];
+const intro=$('intro'),cat=$('cat'),line=$('line'),next=$('next'),env=$('env');
+let li=0,typing=null,full='';
+const type=t=>{full=t;let i=0;line.textContent='';next.classList.add('off');cat.classList.add('talk');clearInterval(typing);
+  typing=setInterval(()=>{line.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(typing);typing=null;cat.classList.remove('talk');if(li<lines.length-1)next.classList.remove('off')}},32)};
+type(lines[0]);
+intro.addEventListener('click',e=>{if(env.contains(e.target)||intro.classList.contains('ready'))return;
+  if(typing){clearInterval(typing);typing=null;line.textContent=full;cat.classList.remove('talk');next.classList.remove('off');return}
+  li++;if(li<lines.length){type(lines[li]);if(li===lines.length-1){intro.classList.add('small','ready');next.classList.add('off')}}});
+const party=$('party'),page=$('page'),buddy=$('buddy'),say=$('say'),faceImg=$('faceImg');
+env.addEventListener('click',()=>{if(env.classList.contains('open'))return;env.classList.add('open');line.textContent='Siii';
+  setTimeout(()=>env.classList.add('fly'),1500);
+  setTimeout(()=>{intro.classList.add('gone');page.classList.add('show');scrollTo(0,0);buddy.classList.add('show');hold=Date.now()+3600;speak('Aqui voy a estar mientras lees')},2000)});
+
+// el gato acompañante
+let sayT=null;
+const speak=(t,img,ms=3800)=>{say.textContent=t;say.classList.add('on');faceImg.src=img||'memes/gato-lentes.jpg';clearTimeout(sayT);
+  sayT=setTimeout(()=>{say.classList.remove('on');faceImg.src='memes/gato-lentes.jpg'},ms)};
+// gato inteligente: reacciona a cómo lee
+let hold=0,lastSay=Date.now();const _speak=speak;
+const say2=(t,img,ms)=>{lastSay=Date.now();_speak(t,img,ms)};
+const sweet=['MI AMORSITO MUAMUAMUA TE AMO MUCHO MI AMORSITO🎵','HOLAAAA AMUUUURRR TE EXTRAÑOOO','ÑAAAAAAAAA ESTOY MAÑOSOOOO','MUAMUAMUAMUA'];
+const fast=['OYE vas muy apurada','Mas lento miamor, leela bien','AMUUUR no te saltes nada'];
+const back=['Volviste a leer esa parte? 🥹','Te gusto esa parte cierto?'];
+let si=0,fi=0,bi=0,lastY=scrollY,lastT=performance.now(),upAcc=0,cool=0;
+addEventListener('scroll',()=>{if(!page.classList.contains('show'))return;const t=performance.now(),y=scrollY,dy=y-lastY,dt=Math.max(16,t-lastT);
+  const v=dy/dt*1000;lastY=y;lastT=t;const now=Date.now();
+  upAcc=dy<0?upAcc-dy:0;
+  if(now<cool||now<hold)return;
+  if(v>2200&&!$('paper').classList.contains('ok')){say2(fast[fi++%fast.length]);cool=now+5000}
+  else if(upAcc>260){say2(back[bi++%back.length]);upAcc=0;cool=now+12000}},{passive:true});
+setInterval(()=>{const now=Date.now();if(!page.classList.contains('show')||now<hold||now<cool||now-lastSay<9000||party.classList.contains('on'))return;say2(sweet[si++%sweet.length],null,4200)},1000);
+const qEl=document.querySelector('[data-say]');
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();hold=Date.now()+3600;say2(qEl.dataset.say)}},{rootMargin:'-30% 0px -30% 0px'});
+io.observe(qEl);
+const pokes=[['Queee? Sigue leyendo po'],['Zib zub zab.','memes/alien.webp'],['Oye miamor no medigas que no 🎵','memes/rojo.webp'],['Ya po miamor sigue leyendo'],['Yo haciéndote twerk.','memes/oso2.webp'],['No me toques tanto que me pongo timidoo']];
+let pi=0;$('face').addEventListener('click',()=>{const p=pokes[pi++%pokes.length];hold=Date.now()+3800;say2(p[0],p[1])});
+
+const now0=new Date(),days=Math.round((new Date(2026,11,16)-new Date(now0.getFullYear(),now0.getMonth(),now0.getDate()))/864e5);
+$('count').innerHTML=days>1?'Faltan <b>'+days+'</b> días':days===1?'<b>¡Es mañana!</b>':days===0?'<b>¡Es hoy!</b>':'';
+
+// sí / no
+const no=$('no'),yes=$('yes');let tries=0;
+const msgs=['No','Segura??','Piensalo bien','Hay lasañaaa','Y vinitoo','Y mimitos','Dime que siii'];
+const sad=[['AMUUUUURRR','memes/gato-llorando.jpg'],['NO ME AMAAASS','memes/gato-llorando.jpg'],['YAAAAAAAA??','memes/gatos-pelea.webp']];
+const dodge=e=>{e.preventDefault();const s=sad[tries%sad.length];tries++;no.textContent=msgs[Math.min(tries,msgs.length-1)];
+  no.style.transform=`translate(${(Math.random()-.5)*140}px,${(Math.random()-.5)*30}px) scale(${Math.max(.6,1-tries*.07)})`;
+  yes.style.transform=`scale(${Math.min(1.45,1+tries*.08)})`;hold=Date.now()+3200;say2(s[0],s[1],3200)};
+no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge(e)});no.addEventListener('click',dodge);
+yes.addEventListener('click',()=>{$('paper').classList.add('ok');party.classList.add('on');addHearts(30,true);hold=Date.now()+6000;say2('SIIIII TE AMOOO',null,6000)});
+party.addEventListener('click',()=>party.classList.remove('on'));
+}
+</script>
+</body>
+</html>
